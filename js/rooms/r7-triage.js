@@ -45,7 +45,8 @@ export default {
       <span class="timer-pill">Queue closes in <b class="t"></b></span><span class="tally"></span></header><div class="queue"></div></div>`;
     const queue = $('.queue', el);
     const total = (MESSAGES.length - 1) * EVERY + FUSE;
-    let alive = true;
+    let alive = true, lastSig = '';
+    const seen = new Set();
 
     function card(m) {
       const k = KEYS[m.key], d = data.decided[m.id], v = data.verified.includes(m.id);
@@ -65,7 +66,19 @@ export default {
       const now = Date.now();
       for (const m of MESSAGES) if (!data.decided[m.id] && now > data.start + m.id * EVERY + FUSE) data.decided[m.id] = 'timeout';
       const shown = MESSAGES.filter((m) => now >= data.start + m.id * EVERY).reverse();
-      queue.innerHTML = shown.map(card).join('');
+      // Rebuild the cards only when something changed (a new order, a verify, a decision); otherwise just move the fuses.
+      // Rebuilding every tick replayed the slide-in animation and made the cards blink.
+      const sig = JSON.stringify([shown.map((m) => m.id), data.decided, data.verified]);
+      if (sig !== lastSig) {
+        lastSig = sig;
+        queue.innerHTML = shown.map(card).join('');
+        for (const el of queue.querySelectorAll('.order')) if (!seen.has(el.dataset.id)) { el.classList.add('new'); seen.add(el.dataset.id); }
+      } else {
+        for (const el of queue.querySelectorAll('.order:not(.done) .fuse i')) {
+          const id = Number(el.closest('.order').dataset.id);
+          el.style.width = `${(Math.max(0, data.start + id * EVERY + FUSE - now) / FUSE) * 100}%`;
+        }
+      }
       const right = MESSAGES.filter((m) => data.decided[m.id] && data.decided[m.id] !== 'timeout' && (data.decided[m.id] === 'accept') === m.accept).length;
       $('.tally', el).textContent = `${Object.keys(data.decided).length} of ${MESSAGES.length} decided · ${right} right`;
       if (Object.keys(data.decided).length === MESSAGES.length) { alive = false; api.save(); setTimeout(() => api.solve(right * 10), 1200); }
