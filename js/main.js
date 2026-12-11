@@ -145,6 +145,7 @@ function show() {
   app.innerHTML = `${hud()}<main class="room ${room.id}">
     <section class="room-head"><p class="eyebrow">${icon('door-open')} ${esc(st.place)} · Lock ${i + 1} of ${ROOMS.length}${TIMED.has(id) ? ` · ${icon('hourglass')} timed` : ''} · ${esc(room.concept)}</p>
       <h1>${esc(room.title)}</h1><p class="brief">${esc(st.brief)}</p>
+      <div class="steps-box"><h3>${icon('target')} What to do</h3><ol>${st.steps.map((x) => `<li>${x}</li>`).join('')}</ol></div>
       <div class="hintbar"><ol class="hints">${room.hints.slice(0, rs.hints).map((h) => `<li>${esc(h)}</li>`).join('')}</ol>
         ${rs.hints < 3 ? `<button type="button" class="btn-small hint">${icon('lightbulb')} Hint ${rs.hints + 1} of 3 (−${HINT_COST[rs.hints]})</button>` : ''}
         <span class="worth">Worth now: <b>${state.worth(id)}</b></span><button type="button" class="linkish skip">${icon('arrow-right')} Skip this lock (0 points)</button></div></section>

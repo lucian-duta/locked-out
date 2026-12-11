@@ -76,7 +76,7 @@ input, select { background: var(--bg); border: 1px solid var(--line); border-rad
 /* ---------- room frame ---------- */
 .room { width: min(1280px, 100%); margin: 0 auto; padding: 22px 22px 40px; display: grid; gap: 16px; }
 .room-head h1 { margin: 0 0 6px; font-size: 30px; }
-.brief { margin: 0 0 10px; max-width: 85ch; font-size: 16px; color: #cfd9e5; }
+.brief { margin: 0 0 12px; max-width: 85ch; font-size: 15px; color: var(--muted); font-style: italic; }
 .hintbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .hints { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; flex-basis: 100%; }
 .hints:empty { display: none; }
@@ -360,3 +360,10 @@ h4 { margin: 0 0 10px; font-size: 15px; display: flex; gap: 6px; align-items: ce
 .prow select { flex-shrink: 0; max-width: 48%; }
 .hud .team { max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .master span { white-space: nowrap; }
+
+/* the numbered task box in every room */
+.steps-box { margin: 0 0 12px; padding: 12px 16px; border-radius: 12px; background: rgba(79, 140, 255, .08); border: 1px solid rgba(79, 140, 255, .35); max-width: 1000px; }
+.steps-box h3 { margin: 0 0 6px; font-size: 15px; color: #9cc3ff; display: flex; gap: 6px; align-items: center; text-transform: uppercase; letter-spacing: .06em; }
+.steps-box ol { margin: 0; padding-left: 1.4em; display: grid; gap: 4px; font-size: 16px; }
+.steps-box li::marker { color: var(--accent); font-weight: 800; }
+.steps-box b { color: #fff; }
